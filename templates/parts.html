@@ -1,0 +1,76 @@
+{{define "head"}}
+<a class="back" href="/">&larr; Work</a>
+{{if .Logo}}<h1><img class="logo" src="/shots/{{.Logo.File}}" width="{{.Logo.Width}}" height="{{.Logo.Height}}" alt="{{.Title}}"></h1>{{else}}<h1>{{.Title}}</h1>{{end}}
+<p class="lede">{{.Summary}}</p>
+{{with .Note}}<p class="note">{{.}}</p>{{end}}
+{{end}}
+
+{{define "actions"}}
+<p class="actions">
+	{{if .Live}}<a class="button primary" href="{{.Live}}" target="_blank" rel="noopener noreferrer">{{template "icon-external"}} Visit</a>{{end}}
+	<a class="button{{if not .Live}} primary{{end}}" href="{{.GitHub.URL}}" target="_blank" rel="noopener noreferrer">{{template "icon-github"}} GitHub</a>
+</p>
+{{end}}
+
+{{define "about"}}
+{{if or .GitHub.License .NPM}}
+<div class="block">
+	<h2 class="label">About</h2>
+	<ul class="facts">
+		{{with .GitHub.License}}<li>{{template "icon-law"}} {{.ID}} license</li>{{end}}
+		{{with .NPM}}<li><a href="https://www.npmjs.com/package/{{.}}" target="_blank" rel="noopener noreferrer">{{template "icon-package"}} On npm</a></li>{{end}}
+	</ul>
+</div>
+{{end}}
+{{end}}
+
+{{define "languages"}}
+<div class="block">
+	<h2 class="label">Languages</h2>
+	<svg class="bar" width="100%" height="8" aria-hidden="true">{{template "segments" .Languages}}</svg>
+	<ul class="legend">
+		{{range .Languages}}<li><svg viewBox="0 0 8 8" aria-hidden="true"><circle cx="4" cy="4" r="4" fill="{{.Color}}"/></svg>{{.Name}} <span>{{printf "%.1f" .Percent}}%</span></li>{{end}}
+	</ul>
+</div>
+{{end}}
+
+{{define "segments"}}{{$x := 0.0}}{{range .}}<rect x="{{printf "%.2f" $x}}%" width="{{printf "%.2f" .Percent}}%" height="8" fill="{{.Color}}"/>{{$x = add $x .Percent}}{{end}}{{end}}
+
+{{define "stack"}}
+<div class="block">
+	<h2 class="label">Stack</h2>
+	<p class="stack">{{join .Stack " · "}}</p>
+</div>
+{{end}}
+
+{{define "timeline"}}
+<div class="block">
+	<h2 class="label">Timeline</h2>
+	{{with .Timeline}}
+	<p class="when">{{.From}}{{with .To}} &ndash; {{.}}{{end}}</p>
+	<svg class="axis" width="100%" height="8" aria-hidden="true">
+		<rect class="track" y="3" width="100%" height="2"/>
+		<rect class="span{{if .Ongoing}} ongoing{{end}}" x="{{printf "%.2f" .Left}}%" width="{{printf "%.2f" .Width}}%" height="8" rx="4"/>
+	</svg>
+	<div class="ticks">{{range .Ticks}}<span>{{.}}</span>{{end}}</div>
+	{{end}}
+</div>
+{{end}}
+
+{{define "family"}}
+{{if .Family}}
+<div class="block">
+	<h2 class="label">{{.Project.Family}}</h2>
+	<ul class="family">
+		{{range .Family}}<li{{if eq .Slug $.Project.Slug}} class="here"{{end}}><a href="/projects/{{.Slug}}">{{.Title}}</a><span>{{.GitHub.Created.Year}}</span></li>{{end}}
+	</ul>
+</div>
+{{end}}
+{{end}}
+
+{{define "shot"}}
+<figure>
+	<a href="/shots/{{.File}}" hx-boost="false"><img src="/shots/{{.File}}" width="{{.Width}}" height="{{.Height}}" alt="{{.Alt}}"></a>
+	{{with .Caption}}<figcaption>{{.}}</figcaption>{{end}}
+</figure>
+{{end}}

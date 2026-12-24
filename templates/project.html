@@ -1,0 +1,17 @@
+{{define "main"}}
+<article{{if .Project.Shots}} class="wide"{{end}}>
+	{{with .Project}}
+	{{template "head" .}}
+	{{template "actions" .}}
+	{{if .Shots}}<div class="shots">{{template "shot" (index .Shots 0)}}</div>{{end}}
+	<div class="sheet">
+		{{template "about" .}}
+		{{template "languages" .}}
+		{{template "timeline" .}}
+		{{template "stack" .}}
+		{{template "family" $}}
+	</div>
+	{{if .Shots}}<div class="strip shots">{{range slice .Shots 1}}{{template "shot" .}}{{end}}</div>{{end}}
+	{{end}}
+</article>
+{{end}}

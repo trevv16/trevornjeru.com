@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>{{.Title}}</title>
+	<meta name="description" content="{{.Description}}">
+	<meta name="theme-color" content="#0a0a0a">
+	<meta name="color-scheme" content="dark">
+	{{with .Path}}<link rel="canonical" href="{{$.SiteURL}}{{.}}">
+	<meta property="og:url" content="{{$.SiteURL}}{{.}}">{{else}}<meta name="robots" content="noindex">{{end}}
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="{{.Title}}">
+	<meta property="og:description" content="{{.Description}}">
+	<meta property="og:image" content="{{.SiteURL}}/og-image.png">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="icon" href="/favicon.ico" sizes="32x32">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+	<link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="/styles.css">
+	<script src="/htmx.min.js" defer></script>
+	{{if eq .Path "/"}}<script type="application/ld+json">{{.Person}}</script>{{end}}
+</head>
+<body hx-boost="true" hx-swap="innerHTML show:window:top transition:true">
+	<header>
+		<a class="name" href="/">Trevor Njeru</a>
+		<nav aria-label="Elsewhere">
+			<a href="https://github.com/trevv16" target="_blank" rel="noopener noreferrer">GitHub</a>
+			<a href="https://www.linkedin.com/in/trevornjeru" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+		</nav>
+	</header>
+	<main>
+{{template "main" .}}
+	</main>
+	<footer>&copy; {{.Year}} Trevor Njeru<span class="dot">.</span></footer>
+</body>
+</html>

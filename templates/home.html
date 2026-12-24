@@ -1,0 +1,18 @@
+{{define "main"}}
+<h1>Software engineer<span class="dot">.</span></h1>
+<p class="lede">I design and build full stack systems across TypeScript, Java, Go and cloud infrastructure.</p>
+<p class="muted">Learning in public about software, hardware, and design.</p>
+
+<h2>Work</h2>
+<ul class="work">
+	{{range .Projects}}
+	<li{{if .Child}} class="child"{{end}}>
+		<a href="/projects/{{.Slug}}">
+			<span class="title">{{.Title}}</span>
+			<span class="years">{{.Timeline.From}}{{with .Timeline.To}} to {{.}}{{end}}</span>
+			<span class="summary">{{.Summary}}</span>
+		</a>
+	</li>
+	{{end}}
+</ul>
+{{end}}
