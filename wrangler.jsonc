@@ -1,0 +1,20 @@
+{
+	// Run `go run . build` before deploying. worker.js redirects www.
+	"name": "trevornjeru",
+	"compatibility_date": "2026-12-01",
+	"main": "worker.js",
+	"routes": [
+		{ "pattern": "trevornjeru.com", "custom_domain": true },
+		{ "pattern": "www.trevornjeru.com", "custom_domain": true }
+	],
+	"workers_dev": false,
+	"preview_urls": false,
+	"observability": { "enabled": true },
+	"assets": {
+		"binding": "ASSETS",
+		"directory": "./dist",
+		"run_worker_first": true,
+		"html_handling": "drop-trailing-slash",
+		"not_found_handling": "404-page"
+	}
+}
