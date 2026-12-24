@@ -1,0 +1,69 @@
+[
+	{
+		"slug": "tuneslap",
+		"repo": "tuneslap",
+		"title": "TuneSlap",
+		"summary": "A self-hosted soundboard for podcasters and creators.",
+		"stack": ["Go", "Next.js"],
+		"live": "https://tuneslap.com",
+		"logo": { "file": "tuneslap-logo.webp", "width": 480, "height": 101 },
+		"start": "2021-01",
+		"end": "now",
+		"shots": [
+			{ "file": "tuneslap-1.webp", "width": 1246, "height": 730, "alt": "A board of four sound keys" },
+			{ "file": "tuneslap-2.webp", "width": 1400, "height": 1013, "alt": "Image processing options" },
+			{ "file": "tuneslap-3.webp", "width": 1246, "height": 473, "alt": "Board collaborators and their roles" }
+		]
+	},
+	{
+		"slug": "nextjs-scaffold-cli",
+		"repo": "nextjs-scaffold-cli",
+		"title": "Next.js Scaffold CLI",
+		"summary": "Scaffolds a Next.js app with current dependencies and common features already wired.",
+		"stack": ["Next.js", "Tailwind CSS"],
+		"family": "Starters"
+	},
+	{
+		"slug": "next-ts-tailwind",
+		"repo": "next-ts-tailwind",
+		"title": "Next.ts Tailwind",
+		"summary": "A starting template with Next.js, TypeScript and Tailwind CSS.",
+		"stack": ["Next.js", "Tailwind CSS"],
+		"family": "Starters"
+	},
+	{
+		"slug": "rental-property-calculator",
+		"repo": "rental-property-calc-ts",
+		"title": "Rental Property Calculator",
+		"summary": "Checks whether a rental deal is worth a closer look.",
+		"stack": ["React", "Tailwind CSS"],
+		"live": "https://rental-calc.netlify.app/",
+		"shots": [
+			{ "file": "rental-1.webp", "width": 1600, "height": 786, "alt": "Returns for a sample deal" },
+			{ "file": "rental-2.webp", "width": 1600, "height": 783, "alt": "Cash flow and the 50% rule" },
+			{ "file": "rental-3.webp", "width": 1600, "height": 752, "alt": "The deal input form" }
+		]
+	},
+	{
+		"slug": "youtube-caption-search",
+		"repo": "caption-search",
+		"title": "YouTube Caption Search",
+		"summary": "Finds the moment in a video by searching its captions.",
+		"stack": ["React", "Tailwind CSS", "YouTube API"],
+		"note": "The hosted demo is offline.",
+		"shots": [
+			{ "file": "captions-1.webp", "width": 1262, "height": 860, "alt": "Searching the captions of Big Buck Bunny", "caption": "The app's interface with sample captions. Film: Big Buck Bunny © Blender Foundation, CC BY 3.0." }
+		]
+	},
+	{
+		"slug": "h3-map-js",
+		"repo": "h3-map-js",
+		"npm": "h3-map-js",
+		"title": "h3-map-js",
+		"summary": "Groups Uber H3 hexagons into user, focus and background sets for drawing on a map.",
+		"stack": ["h3-js"],
+		"shots": [
+			{ "file": "h3-map-js.webp", "width": 1000, "height": 562, "alt": "Hexagon grid over a street map of Nairobi with five cells highlighted", "caption": "The package's output for five points in Nairobi. Map © OpenStreetMap contributors." }
+		]
+	}
+]
